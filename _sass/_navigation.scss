@@ -173,6 +173,9 @@
    ========================================================================== */
 
 .greedy-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   position: relative;
   min-width: 250px;
   background: $background-color;
@@ -181,11 +184,36 @@
     display: block;
     margin: 0 1rem;
     padding: 0.5rem 0;
-    color: $masthead-link-color;
+    color: #455b76;
     text-decoration: none;
 
     &:hover {
-      color: $masthead-link-color-hover;
+      color: #224b8d;
+    }
+  }
+
+  .site-brand {
+    margin: 0 0.5rem;
+    color: #192f4a;
+    font-size: 1.12rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 680px) {
+    .site-brand {
+      display: none;
+    }
+
+    ul.visible-links {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      font-size: 0.9rem;
+
+      a {
+        margin: 0;
+      }
     }
   }
 
@@ -203,14 +231,13 @@
 
   .visible-links {
     display: table;
+    flex-shrink: 0;
 
     li {
       display: table-cell;
       vertical-align: middle;
 
       &:first-child {
-        font-weight: bold;
-
         a {
           margin-left: 0;
         }

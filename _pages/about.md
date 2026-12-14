@@ -19,7 +19,7 @@ redirect_from:
 
 <div class="academic-home">
   <section id="about" class="home-section">
-    <h1>About Me</h1>
+    <h1><span aria-hidden="true">👋</span> About Me</h1>
 
     <p>
       I am <strong>Changhai Zhou (周昌海)</strong>, a PhD student in the
@@ -39,17 +39,17 @@ redirect_from:
       parameter-efficient fine-tuning (PEFT), model compression, adaptive inference, and multi-tenant LLM serving.
     </p>
 
-    <p>
-      我是<strong>周昌海（Changhai Zhou）</strong>，复旦大学计算与智能创新学院 2023 级硕博连读生，获 2026 年博士研究生国家奖学金。
-      我曾先后在百度文心（ERNIE）、美团 LongCat 与字节跳动基础大模型团队实习。我深度参与过万亿参数（T 级）基础大模型从<strong>预训练（Pre-training）、中训练（Mid-training）到后训练（Post-training）</strong>的模型全栈研发：早期主要做<strong>模型结构</strong>相关工作，近期更关注<strong>训练效率（Training Efficiency）</strong>与<strong>数据驱动（Data-Driven）</strong>方向。此外，在校期间的学术研究主要围绕参数高效微调（PEFT）、模型压缩与推理服务展开。
+    <p lang="zh-CN">
+      我是<strong>周昌海（Changhai Zhou）</strong>，复旦大学计算与智能创新学院 2023 级硕博连读生。我曾先后在百度文心（ERNIE）、美团 LongCat 与字节跳动基础大模型团队实习。我深度参与过万亿参数（T 级）基础大模型从<strong>预训练（Pre-training）、中训练（Mid-training）到后训练（Post-training）</strong>的模型全栈研发：早期主要做<strong>模型结构</strong>相关工作，近期更关注<strong>训练效率（Training Efficiency）</strong>与<strong>数据驱动（Data-Driven）</strong>方向。此外，在校期间的学术研究主要围绕参数高效微调（PEFT）、模型压缩与推理服务展开。
     </p>
   </section>
 
   <section id="news" class="home-section">
-    <h1>News</h1>
+    <h1><span aria-hidden="true">📢</span> News</h1>
 
     <ul class="news-list">
-      <li>
+      <li class="news-award">
+        <span class="news-icon" aria-hidden="true">🏆</span>
         <span class="news-date">2026</span>
         <span class="news-text">I received the National Scholarship for Doctoral Students (博士研究生国家奖学金).</span>
       </li>
@@ -85,7 +85,7 @@ redirect_from:
   </section>
 
   <section id="research-notes" class="home-section">
-    <h1>Notes</h1>
+    <h1><span aria-hidden="true">📝</span> Notes</h1>
 
     <a class="note-index-row" href="{{ '/notes/damage-clock-negative-result/' | relative_url }}">
       <span class="note-index-date">2026-06-16</span>
@@ -100,7 +100,7 @@ redirect_from:
   </section>
 
   <section id="publications" class="home-section">
-    <h1>Publications</h1>
+    <h1><span aria-hidden="true">📚</span> Publications</h1>
 
     <div class="publication-group">
       <h2>Post-training、模型发布与训练服务</h2>
@@ -544,7 +544,7 @@ redirect_from:
   </section>
 
   <section id="contact" class="home-section">
-    <h1>Contact</h1>
+    <h1><span aria-hidden="true">✉️</span> Contact</h1>
 
     <p>
       Feel free to reach out by <a href="mailto:{{ site.author.email }}">email</a>. You can also find my publication

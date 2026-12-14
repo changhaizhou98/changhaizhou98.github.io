@@ -58,13 +58,14 @@ class HomepageTest(unittest.TestCase):
         self.assertIn('author.chinese_name', author_profile)
         self.assertIn('Sitemap: https://changhaizhou98.github.io/sitemap.xml', robots)
 
-    def test_about_names_college_and_scholarship(self):
+    def test_about_names_college_without_scholarship(self):
         about = (ROOT / '_pages' / 'about.md').read_text().split('</section>', 1)[0]
         college = 'College of Computer Science and Artificial Intelligence'
         self.assertIn(college, about)
         self.assertIn(college, (ROOT / '_config.yml').read_text())
         self.assertIn('复旦大学计算与智能创新学院', about)
-        self.assertIn('2026 年博士研究生国家奖学金', about)
+        self.assertNotIn('国家奖学金', about)
+        self.assertNotIn('National Scholarship', about)
 
     def test_about_highlights_full_stack_trillion_parameter_experience(self):
         config = (ROOT / '_config.yml').read_text()
@@ -138,10 +139,11 @@ class HomepageTest(unittest.TestCase):
 
     def test_news_includes_scholarship_and_acceptances(self):
         about = (ROOT / '_pages' / 'about.md').read_text()
+        news = about.split('<section id="news"', 1)[1].split('</section>', 1)[0]
         news_items = re.findall(
             r'<span class="news-date">([^<]+)</span>\s*'
             r'<span class="news-text">([^<]+)</span>',
-            about,
+            news,
         )
         self.assertEqual(
             news_items,
