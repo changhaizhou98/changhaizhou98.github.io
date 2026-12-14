@@ -58,6 +58,14 @@ class HomepageTest(unittest.TestCase):
         self.assertIn('author.chinese_name', author_profile)
         self.assertIn('Sitemap: https://changhaizhou98.github.io/sitemap.xml', robots)
 
+    def test_about_names_college_and_scholarship(self):
+        about = (ROOT / '_pages' / 'about.md').read_text().split('</section>', 1)[0]
+        college = 'College of Computer Science and Artificial Intelligence'
+        self.assertIn(college, about)
+        self.assertIn(college, (ROOT / '_config.yml').read_text())
+        self.assertIn('复旦大学计算与智能创新学院', about)
+        self.assertIn('2026 年博士研究生国家奖学金', about)
+
     def test_about_highlights_full_stack_trillion_parameter_experience(self):
         config = (ROOT / '_config.yml').read_text()
         about = (ROOT / '_pages' / 'about.md').read_text()
@@ -121,10 +129,14 @@ class HomepageTest(unittest.TestCase):
         about = (ROOT / '_pages' / 'about.md').read_text()
         news_dates = re.findall(r'<span class="news-date">([^<]+)</span>', about)
         self.assertGreaterEqual(len(news_dates), 3)
-        self.assertEqual(news_dates, sorted(news_dates, reverse=True))
+        # Year-only announcements precede the dated entries for that year.
+        def newest_first(date):
+            return tuple(-int(part) for part in date.split('-'))
+
+        self.assertEqual(news_dates, sorted(news_dates, key=newest_first))
         self.assertNotIn('2025-12', news_dates)
 
-    def test_news_uses_acceptance_timeline(self):
+    def test_news_includes_scholarship_and_acceptances(self):
         about = (ROOT / '_pages' / 'about.md').read_text()
         news_items = re.findall(
             r'<span class="news-date">([^<]+)</span>\s*'
@@ -134,6 +146,7 @@ class HomepageTest(unittest.TestCase):
         self.assertEqual(
             news_items,
             [
+                ('2026', 'I received the National Scholarship for Doctoral Students (博士研究生国家奖学金).'),
                 ('2026-04-30', 'AutoQRA was accepted to ICML 2026.'),
                 ('2026-04-04', 'Deputy, QR-Adaptor, and CoRE were accepted to ACL 2026.'),
                 ('2026-01-25', 'Large Language Model Compression with Global Rank and Sparsity Optimization was accepted to ICLR 2026.'),
